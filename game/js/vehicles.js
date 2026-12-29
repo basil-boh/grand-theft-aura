@@ -1,3 +1,4 @@
+import { OZ, SZ } from './osm.js';
 // Cars, taxis and buses built from stacked rounded outlines.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -95,7 +96,9 @@ export class Path {
   at(d, out) { d = ((d % this.len) + this.len) % this.len; const f = d / this.len * this.n, i = Math.floor(f); return out.lerpVectors(this.p[i], this.p[Math.min(this.n, i + 1)], f - i); }
 }
 const corner = (x0, z0, x1, z1, cx, cz) => { const o = []; for (let i = 0; i <= 5; i++) { const t = i / 5, u = 1 - t; o.push([u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * z0 + 2 * u * t * cz + t * t * z1]); } return o; };
+const ox = (x0, x1, o) => { const p = []; for (let x = x0; x <= x1; x += 12) p.push([x, OZ(x) + o]); return p; }, sx = (x0, x1, o) => { const p = []; for (let x = x0; x >= x1; x -= 16) p.push([x, SZ(x) + o]); return p; };
+/* one-way, as in real life: east along Orchard Road, then south down Killiney, west along Somerset Road, south down Grange */
 export const paths = [
-  new Path([[-300, -6.6], [0, -6.6], [300, -6.6]]), new Path([[-300, -2.2], [0, -2.2], [300, -2.2]]),
-  new Path([[-66, 2.2], [0, 2.2], ...corner(78, 2.2, 91, 15, 91, 2.2), [91, 40], ...corner(91, 67, 82, 78, 91, 78), [0, 78], ...corner(-70, 78, -81, 67, -81, 78), [-81, 40], ...corner(-81, 15, -69, 2.2, -81, 2.2)], true)
+  new Path(ox(-380, 380, -3.4)), new Path(ox(-380, 380, .15)),
+  new Path([...ox(-380, 180, 3.7), ...corner(186, OZ(186) + 3.7, 200.6, 10, 200.4, OZ(196) + 3.7), [198.6, 25], [193.6, 42.4], [189, 60], ...corner(186.5, 68, 172, SZ(172) - .5, 184, SZ(184) - .5), ...sx(156, -206, -.5), ...corner(-226, SZ(-226) - .5, -246, 141, -241, SZ(-241) - .5), [-269, 191], [-292, 244]])
 ];
