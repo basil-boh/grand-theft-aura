@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Grand Theft Aura: Somerset</title>
+<meta name="claude:search" content="A 3D open-world parody game set on a rainy evening in Somerset, Singapore. Walk or drive around Orchard Road, chase dance crews off the pavement with a slipper, and win rhythm-based mog battles. Realistic mocap characters, wet neon streets, missions, a wanted level and a minimap.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Quicksand:wght@700&display=swap">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script></head>
+<body>
+<canvas id="c"></canvas><div id="says"></div><div id="flash"></div>
+<div id="hud" hidden>
+  <div id="chat"></div>
+  <div id="tr"><div id="stars"></div><div id="cash">$20</div><div id="dcash"></div><div id="score"></div><div class="meter"><span id="cringet">Cringe level 0%</span><i><b id="cringe"></b></i></div><div id="fps"></div></div>
+  <div id="bl"><canvas id="radar" width="200" height="200"></canvas><div class="bars"><i class="au"><b id="aurafill"></b></i><i class="st"><b id="stamfill"></b></i></div></div>
+  <div id="bc"><div id="timer"></div><div id="prompt" hidden><kbd>E</kbd><span></span></div><div id="obj"></div></div>
+  <div id="keys" data-m="foot"><dl class="foot"><dt>WASD</dt><dd>Move</dd><dt>Mouse</dt><dd>Look</dd><dt>Shift</dt><dd>Sprint (hold)</dd><dt>X</dt><dd>Sprint on / off</dd><dt>Space</dt><dd>Jump</dd><dt>Click / F</dt><dd>Smack</dd><dt>Right click / R</dt><dd>Throw slipper</dd><dt>Q</dt><dd>Auntie shout</dd><dt>E</dt><dd>Mog, drive, kopi, Toob</dd></dl><dl class="car"><dt>W / S</dt><dd>Gas / brake</dd><dt>A / D</dt><dd>Steer</dd><dt>Space</dt><dd>Handbrake</dd><dt>H</dt><dd>Horn</dd><dt>E</dt><dd>Get out</dd></dl><dl class="all"><dt>P</dt><dd>Pause</dd><dt>M</dt><dd>Map</dd><dt>N</dt><dd>Mute</dd></dl><p><kbd>C</kbd> <span class="sh">Hide controls</span><span class="hi">Show controls</span></p></div><div id="br"><button id="sprint"><kbd>X</kbd> Sprint</button><div id="speed"></div><div id="shoutcd"><kbd>Q</kbd> Auntie shout</div></div>
+  <div id="toast"></div><div id="combo"></div>
+  <button id="tmap">Map</button><div id="joy"><i></i></div><div id="tb"><button id="tsprint">Run</button><button id="tuse">E</button><button id="tshout">OI!</button><button id="tthrow">Throw</button><button id="tslap">PIAK</button></div>
+</div>
+<div id="mog" hidden><div class="bar"><span>You</span><i><b id="mogfill"></b></i><span id="foe"></span></div><div id="notes"></div><div id="judge"></div><div id="mogcombo"></div><div id="mogkeys">Hit the key when the ring closes: <kbd>W</kbd> Jawline <kbd>A</kbd> Hair flip <kbd>S</kbd> Flex <kbd>D</kbd> Stare</div>
+<div id="pads"><button data-k="KeyA">Hair</button><button data-k="KeyW">Jaw</button><button data-k="KeyS">Flex</button><button data-k="KeyD">Stare</button></div></div>
+<div id="big"><b></b><span></span></div>
+<div id="menu" hidden><div class="in"><h1><small>Grand Theft</small>Aura<em>Somerset</em></h1><p>The TokTok crews have taken over the pavement. The moggers have taken over the vibes. Auntie Mei has given you one slipper.</p><button id="start">Start chasing</button>
+<ul><li><kbd>WASD</kbd> move</li><li><kbd>Shift</kbd> or <kbd>X</kbd> sprint</li><li><kbd>Click</kbd> smack</li><li><kbd>Right click</kbd> throw slipper</li><li><kbd>Q</kbd> auntie shout</li><li><kbd>E</kbd> mog, drive, kopi</li><li><kbd>Space</kbd> jump</li><li><kbd>M</kbd> map</li><li><kbd>N</kbd> mute</li></ul><p id="bestline"></p></div><footer>A parody. All characters are adults and everyone gets up fine. Avatars: Microsoft Rocketbox (MIT). Textures: Poly Haven (CC0).</footer></div>
+<div id="pause" hidden><h2>Paused</h2><button id="resume">Back to Somerset</button><ul><li><kbd>Click</kbd> or <kbd>F</kbd> smack</li><li><kbd>Right click</kbd> or <kbd>R</kbd> throw slipper</li><li><kbd>Q</kbd> auntie shout</li><li><kbd>E</kbd> mog, drive, kopi</li><li><kbd>P</kbd> pause</li></ul></div>
+<div id="map" hidden><section><h2>Singapore</h2><canvas id="island" width="1672" height="1300"></canvas><p id="maptip">Point at a region.</p></section><section><h2>Somerset</h2><canvas id="street" width="1560" height="1020"></canvas><ul><li><i style="background:#ff3d7f"></i>TokTok crew</li><li><i style="background:#8d3bff"></i>Mogger</li><li><i style="background:#ffb800"></i>Mission</li><li><i style="background:#2d6bff"></i>Officer</li><li><i style="background:#b5642a"></i>Teh peng</li><li><i style="background:#42b8f5"></i>Tissue packet</li><li><i style="background:#e0194f"></i>Waypoint (click map)</li></ul><button id="mapx">Close <kbd>M</kbd></button></section></div>
+<div id="load"><h1><small>Grand Theft</small>Aura</h1><i><b id="loadf"></b></i><p id="loadt">Loading</p></div>
+<script type="module" src="js/game.js"></script>
+</body></html>

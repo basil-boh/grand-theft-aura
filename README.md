@@ -1,0 +1,8 @@
+# Grand Theft Aura: Somerset
+Run `python3 game/serve.py`, then open http://localhost:8323 (it must be served, not opened as a file).
+
+- `game/js/world.js`: the map, shop names, signs, LED ads, wet-ground and shop-interior shaders
+- `game/js/game.js`: controls, AI, missions, police, dialogue (`LINES`, `missions`, `MOG`)
+- `game/js/mog.js`: mog battle; `chars.js`: people and slapping; `vehicles.js`; `audio.js`
+
+Credits: characters and mocap, Microsoft Rocketbox (MIT). Textures and sky, Poly Haven (CC0). three.js (MIT).
