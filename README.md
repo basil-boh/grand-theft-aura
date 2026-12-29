@@ -1,4 +1,6 @@
 # Grand Theft Aura: Somerset
+Play it: https://basil-boh.github.io/grand-theft-aura/
+
 Run `python3 game/serve.py`, then open http://localhost:8323 (it must be served, not opened as a file).
 
 - `game/js/world.js`: the map, shop names, signs, LED ads, wet-ground and shop-interior shaders
